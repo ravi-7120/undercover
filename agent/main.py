@@ -23,8 +23,17 @@ DEFAULT_MODEL = "openai/gpt-6-luna"
 
 
 def model() -> ChatOpenAI:
-    """Return the model named in MODEL_NAME, or GPT-6 Luna by default."""
+    """Return the model named in MODEL_NAME, or GPT-6 Luna by default.
+
+    A bare name such as gpt-4o-mini (no "/") calls OpenAI directly;
+    a name with a "/" (or none) goes through OpenRouter.
+    """
     name = os.getenv("MODEL_NAME")
+    if name and "/" not in name:
+        return ChatOpenAI(
+            model=name,
+            api_key=SecretStr(os.environ["OPENAI_API_KEY"]),
+        )
     return ChatOpenAI(
         model=name or DEFAULT_MODEL,
         base_url=OPENROUTER_BASE_URL,

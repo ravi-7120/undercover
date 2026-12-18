@@ -167,7 +167,12 @@ def test_command_line(monkeypatch, capsys):
 
 def test_model_name(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai-key")
     monkeypatch.delenv("MODEL_NAME", raising=False)
     assert main.model().model_name == "openai/gpt-6-luna"
     monkeypatch.setenv("MODEL_NAME", "openrouter/free")
     assert main.model().model_name == "openrouter/free"
+    monkeypatch.setenv("MODEL_NAME", "gpt-4o-mini")
+    direct = main.model()
+    assert direct.model_name == "gpt-4o-mini"
+    assert direct.openai_api_base is None  # the OpenAI SDK default endpoint
