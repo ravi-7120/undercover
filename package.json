@@ -7,7 +7,7 @@
   },
   "scripts": {
     "prepare": "lefthook install && playwright install chromium",
-    "dev": "concurrently -k -n backend,dashboard npm:dev:backend npm:dev:dashboard",
+    "dev": "node scripts/dev.mjs",
     "dev:backend": "uv run -m uvicorn backend.main:app --reload --reload-dir backend",
     "dev:dashboard": "vite dashboard",
     "format": "uv run ruff format && prettier --write -u dashboard e2e *.config.*",

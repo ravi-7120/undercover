@@ -22,14 +22,29 @@ export function DecisionPanel({
       {decision && (
         <>
           <div className="decision-line">
-            <DecisionChip decision={decision.decision} />
+            <DecisionChip
+              decision={decision.decision}
+              reason={decision.reason}
+            />
             {decision.decision === "approve" && (
               <span className="payout mono">{money(decision.payout)}</span>
             )}
           </div>
-          <p className="section-ref">{decision.section}</p>
-          <p className="reason">{decision.reason}</p>
-          <p className="small muted">Decided at {time(decision.decided_at)}</p>
+          <details className="decision-card" open>
+            <summary>
+              <span className="decision-card-label">Agent explanation</span>
+              <span className="decision-card-summary">
+                {decision.reason.replace(/\s+/g, " ").trim()}
+              </span>
+            </summary>
+            <div className="decision-card-details">
+              <p className="section-ref">{decision.section}</p>
+              <p className="reason">{decision.reason}</p>
+              <p className="small muted">
+                Decided at {time(decision.decided_at)}
+              </p>
+            </div>
+          </details>
         </>
       )}
       {payment && (

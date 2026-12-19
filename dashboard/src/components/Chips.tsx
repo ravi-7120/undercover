@@ -9,9 +9,10 @@ export function StatusChip({ status }: Readonly<{ status: Status }>) {
 
 export function DecisionChip({
   decision,
-}: Readonly<{ decision: DecisionKind }>) {
+  reason,
+}: Readonly<{ decision: DecisionKind; reason?: string }>) {
   return (
-    <span className={`chip decision-${decision}`}>
+    <span className={`chip decision-${decision}`} title={reason}>
       {decisionLabels[decision]}
     </span>
   );

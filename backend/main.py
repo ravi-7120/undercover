@@ -121,6 +121,7 @@ def pay(
     return payment
 
 
+@app.get("/health", include_in_schema=False)
 @app.get("/api/health", operation_id="health")
 def health() -> dict[str, str]:
     """Check that the backend is running."""

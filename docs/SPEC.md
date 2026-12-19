@@ -20,7 +20,7 @@ Our goal is to handle claims straight through, as accurately as our handlers do.
 ## What the team needs to see
 
 - The queue, with where each claim stands: waiting, in progress, waiting for sign-off or decided.
-- Each claim in full, with the agent's decision and its reasons.
+- Each claim in full, with the agent's decision and its reasons.The reasons by agent or explanation should be visible when hovering on the decision tab for each claim
 - What the agent is doing on a claim while it works, step by step.
 - The agent's instructions, read only.
 

@@ -18,14 +18,13 @@ From Google Fonts:
 - **Ink on light backgrounds**: Midnight `#073B4C`
 - **Ink on dark backgrounds**: Sea Mist `#CDD8DB`
 
-Use Sea Green, Marigold and Coral when three things sit side by side, such as a claim's states or chart series. Add Cerulean fourth and Raspberry fifth.
+Use Sea Green, Marigold and Coral when three things sit side by side, such as a claim's states or chart series. Add Cerulean fourth and Raspberry fifth. On dark surfaces, use the bright colors for chips and highlights, and Sea Mist or a darkened color for small supporting text.
 
 ## Surfaces
 
-- **Light mode**: page background `#F0F4F5`, white panels and cards
-- **Dark mode**: page background `#04232E`, black panels and cards
+- **Dark mode (default)**: page background `#04232E`, deep midnight panels and slightly lighter inset cards
 
-Panels are rounded with no outline. Sea Green and Marigold are too bright for small text, so darken them for headings and body text on light backgrounds and lighten them on dark ones.
+Panels are rounded with generous spacing and soft shadows, without outlines. Sea Green and Marigold are too bright for small text, so use them for highlights and darken them for body text when necessary.
 
 ## Avoid
 

@@ -127,8 +127,28 @@ it("shows an approval and its payment", async () => {
   expect(panel.getByText("Approved")).toBeDefined();
   expect(panel.getAllByText("$420.00")).toHaveLength(2);
   expect(panel.getByText(approval.section)).toBeDefined();
-  expect(panel.getByText(approval.reason)).toBeDefined();
+  expect(panel.getAllByText(approval.reason)).toHaveLength(2);
   expect(panel.getByText(/^Paid/).textContent).toBe("Paid $420.00");
+});
+
+it("shows the decision reason when hovering the decision chip", async () => {
+  showClaim(approved);
+  const panel = await decisionPanel();
+  expect(panel.getByText("Approved").getAttribute("title")).toBe(
+    approval.reason,
+  );
+});
+
+it("shows the decision explanation as a toggle card", async () => {
+  showClaim(approved);
+  const panel = await decisionPanel();
+  const summary = panel.getByText("Agent explanation").closest("summary");
+  if (!summary) throw new Error("The explanation has no toggle");
+  expect(summary.parentElement?.tagName).toBe("DETAILS");
+  expect(summary.parentElement?.hasAttribute("open")).toBe(true);
+
+  fireEvent.click(summary);
+  expect(summary.parentElement?.hasAttribute("open")).toBe(false);
 });
 
 it("shows an approval that hasn't been paid yet", async () => {
