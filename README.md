@@ -1,4 +1,4 @@
-# AI FDE: The Forward Deployed Engineer & Agentic AI Architect
+# AI FDE: The Forward Deployed Engineer & Agentic AI Architect on Azure
 
 ## UnderCover Agent: the Travel Insurance Platform
 
